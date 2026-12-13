@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اطلب زيتونة | زيت زيتون بكر ممتاز من سيوة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.co>*{min-width:0}
+.ordercol{display:block}
+.co{display:grid;grid-template-columns:1.35fr .85fr;gap:var(--s-7);align-items:start;margin-top:var(--s-7)}
+.card{background:var(--paper-2);border:1px solid var(--olive-14);padding:var(--s-6);margin-bottom:var(--s-5)}
+.card h2{font-size:var(--t-h3);margin-bottom:var(--s-5)}
+.packs{display:grid;gap:var(--s-3)}
+.pack{display:flex;align-items:center;gap:var(--s-4);border:1px solid var(--olive-14);background:var(--paper);padding:var(--s-4) var(--s-5);cursor:pointer;transition:border-color .16s ease,background .16s ease}
+.pack input{accent-color:var(--olive);margin:0}
+.pack.on{border-color:var(--olive);background:#fff}
+.pack .pn{font-family:"Alexandria",sans-serif;font-size:1.05rem}
+.pack .pb{margin-inline-start:auto;font-size:var(--t-small);color:var(--olive-70);text-align:end}
+.pack .pbatch{display:block;font-family:"Inter",sans-serif;font-size:10px;letter-spacing:.14em;color:var(--olive-45);margin-top:2px;direction:ltr}
+.qty{display:flex;align-items:center;gap:var(--s-3);margin-top:var(--s-5)}
+.qty button{width:38px;height:38px;border:1px solid var(--olive-14);background:var(--paper);font-size:1.1rem;cursor:pointer;color:var(--olive)}
+.qty .n{min-width:28px;text-align:center;font-variant-numeric:tabular-nums}
+.fields{display:grid;gap:var(--s-4)}
+.fields label{display:grid;gap:6px;font-size:var(--t-micro);color:var(--olive-45)}
+.fields input,.fields select,.fields textarea{
+  font:inherit;font-size:var(--t-small);color:var(--olive);background:var(--paper);
+  border:1px solid var(--olive-14);padding:12px 14px;border-radius:var(--radius);width:100%
+}
+.fields input:focus,.fields select:focus,.fields textarea:focus{outline:2px solid rgba(169,102,60,.45);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4)}
+.pays{display:grid;gap:var(--s-3);margin-top:var(--s-4)}
+.pay{display:flex;gap:var(--s-3);align-items:center;font-size:var(--t-small);border:1px solid var(--olive-14);background:var(--paper);padding:var(--s-4);cursor:pointer}
+.sum{position:sticky;top:var(--s-5);background:var(--paper-2);border:1px solid var(--olive-14);padding:var(--s-6)}
+.sum h2{font-size:var(--t-h3);margin-bottom:var(--s-5)}
+.sum dl{display:grid;gap:var(--s-3);margin:0}
+.sum dl div{display:flex;justify-content:space-between;gap:var(--s-4);font-size:var(--t-small)}
+.sum dt{color:var(--olive-70)}
+.sum dd{margin:0;font-variant-numeric:tabular-nums}
+.sum .tot{border-top:1px solid var(--olive-14);padding-top:var(--s-4);margin-top:var(--s-4);font-size:1.05rem}
+.sum .tot dt,.sum .tot dd{color:var(--olive);font-weight:600}
+.sum button.cta{width:100%;justify-content:center;margin-top:var(--s-5);border:0;cursor:pointer;font:inherit;font-size:var(--t-small)}
+.sum .fine{font-size:var(--t-micro);color:var(--olive-45);margin-top:var(--s-4);line-height:1.7}
+.note{font-size:var(--t-micro);color:var(--olive-45);margin-top:var(--s-4);line-height:1.7}
+.done{max-width:620px;margin:var(--s-8) auto;background:var(--paper-2);border:1px solid var(--olive-14);padding:var(--s-7)}
+.done .mark{width:34px;height:34px;border-radius:50%;background:var(--grass);display:flex;align-items:center;justify-content:center;color:var(--paper)}
+.done h2{font-size:var(--t-h2);margin:var(--s-4) 0 var(--s-3)}
+.done dl{display:grid;gap:var(--s-3);margin:var(--s-5) 0 0}
+.done dl div{display:flex;justify-content:space-between;gap:var(--s-4);border-bottom:1px solid var(--olive-14);padding-bottom:var(--s-3);font-size:var(--t-small)}
+.done dt{color:var(--olive-45);font-size:var(--t-micro)}
+.done dd{margin:0}
+.hidden{display:none !important}
+.pol{list-style:none;padding:0;margin:0;display:grid;gap:var(--s-4)}
+.pol li{font-size:var(--t-small);color:var(--olive-70);line-height:1.8}
+.pol b{display:block;color:var(--olive);font-weight:600;font-size:var(--t-micro);letter-spacing:.06em;margin-bottom:2px}
+.pay.off{opacity:.55;cursor:not-allowed}
+.copy{background:none;border:1px solid var(--olive-14);font:inherit;font-size:10px;letter-spacing:.06em;color:var(--olive-45);padding:2px 8px;cursor:pointer;border-radius:2px}
+.copy.done{color:var(--grass);border-color:rgba(110,127,79,.5)}
+.cta.ghost{background:none;color:var(--olive);border:1px solid var(--olive-14)}
+.soon{font-size:10px;letter-spacing:.1em;color:var(--copper);border:1px solid rgba(169,102,60,.4);padding:1px 6px;margin-inline-start:auto}
+@media (max-width:900px){.co{grid-template-columns:1fr}.sum{position:static}}
+@media (max-width:600px){.row2{grid-template-columns:1fr}.card{padding:var(--s-5)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html"><b>ZAYTOONA</b><span>زيتونة</span></a>
+    <p class="origin"><span class="dot"></span><span class="o1">FROM SIWA · EGYPT</span><span class="o2">حصاد وعصر في سيوة</span></p>
+    <div class="lang">
+      <button type="button" data-lang="ar" aria-pressed="true">العربية</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<div id="site-ar" dir="rtl" lang="ar">
+<main class="wrap" id="top">
+  <p class="kicker" style="margin-top:var(--s-7)">الطلب · تلات خطوات</p>
+  <h1 style="margin-top:var(--s-4)">اطلب زيتونة</h1>
+  <p class="lede" style="margin-top:var(--s-3);max-width:56ch">الشحن والإجمالي بيظهروا قبل الدفع، مش بعده. ورقم الدفعة بيتحدد مع العبوة اللي تختارها.</p>
+
+  <div class="co">
+    <form class="ordercol" onsubmit="return false">
+      <section class="card">
+        <h2>١. العبوة</h2>
+        <div class="packs" id="packs">
+          <label class="pack on"><input type="radio" name="pack" value="250" checked>
+            <span class="pn">٢٥٠ مل</span><span class="pb"><span class="price"></span><span class="pbatch">BATCH Z-26/11/07</span></span></label>
+          <label class="pack"><input type="radio" name="pack" value="500">
+            <span class="pn">٥٠٠ مل</span><span class="pb"><span class="price"></span><span class="pbatch">BATCH Z-26/11/07</span></span></label>
+          <label class="pack"><input type="radio" name="pack" value="750">
+            <span class="pn">٧٥٠ مل</span><span class="pb"><span class="price"></span><span class="pbatch">BATCH Z-26/11/07</span></span></label>
+          <label class="pack"><input type="radio" name="pack" value="gift">
+            <span class="pn">علبة الهدايا</span><span class="pb"><span class="price"></span><span class="pbatch">BATCH Z-26/11/06</span></span></label>
+        </div>
+        <div class="qty"><span style="font-size:var(--t-small);color:var(--olive-70)">الكمية</span>
+          <button type="button" id="minus" aria-label="أقل">−</button><span class="n" id="qn">1</span><button type="button" id="plus" aria-label="أكثر">+</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>٢. العنوان</h2>
+        <div class="fields">
+          <div class="row2">
+            <label>الاسم بالكامل<input id="f-name" autocomplete="name" placeholder="محمد أحمد"></label>
+            <label>الموبايل<input id="f-phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></label>
+          </div>
+          <div class="row2">
+            <label>البلد
+              <select id="f-country">
+                <option value="eg" selected>مصر</option>
+                <option value="sa">السعودية</option>
+                <option value="ae">الإمارات</option>
+                <option value="kw">الكويت</option>
+              </select>
+            </label>
+            <label>المدينة / المحافظة<select id="f-city"></select></label>
+          </div>
+          <label>العنوان بالتفصيل<input id="f-addr" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"></label>
+          <label>ملاحظة للطلب (اختياري)<textarea id="f-note" rows="2" placeholder="مثلاً: اتصل قبل التسليم"></textarea></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>٣. الدفع</h2>
+        <div class="pays">
+          <label class="pay"><input type="radio" name="pay" value="cod" checked> الدفع عند الاستلام</label>
+          <label class="pay off"><input type="radio" name="pay" value="card" disabled> بطاقة (فيزا / ماستركارد) <span class="soon">قريبًا</span></label>
+        </div>
+        <p class="note">الدفع بالبطاقة هيتفتح بعد ربط بوابة دفع واختبارها. مش بنعرضها كخيار شغال قبل كده.</p>
+      </section>
+
+      <section class="card">
+        <h2>التوصيل والاسترجاع والدفع</h2>
+        <ul class="pol">
+          <li><b>التوصيل</b>مصر: ٢–٤ أيام عمل. السعودية والإمارات: ٥–٨ أيام عمل. الكويت: ٦–٩ أيام عمل. الشحنة بتطلع في نفس اليوم لو الطلب قبل ٢ الظهر.</li>
+          <li><b>الرسوم</b>الشحن والرسوم الجمركية والضريبة مشمولة في الإجمالي اللي بتشوفه قبل الدفع. مفيش مبلغ بيظهر بعد التأكيد.</li>
+          <li><b>الاسترجاع</b>الزجاجة المقفولة بتترجع في ١٤ يوم من الاستلام، والفلوس بترجع على نفس طريقة الدفع في ٥ أيام عمل. الزجاجة المفتوحة ما بتترجعش لأسباب صحية، إلا لو فيها عيب.</li>
+          <li><b>الدفع</b>الدفع عند الاستلام متاح في مصر والسعودية والإمارات والكويت. البطاقة لسه مش مفعّلة.</li>
+        </ul>
+      </section>
+    </form>
+
+    <aside class="sum">
+      <h2>ملخص الطلب</h2>
+      <dl>
+        <div><dt>العبوة</dt><dd id="s-pack">٢٥٠ مل</dd></div>
+        <div><dt>الكمية</dt><dd id="s-qty">1</dd></div>
+        <div><dt>الإجمالي قبل الشحن</dt><dd id="s-sub">—</dd></div>
+        <div><dt>الشحن</dt><dd id="s-ship">—</dd></div>
+        <div class="tot"><dt>الإجمالي</dt><dd id="s-tot">—</dd></div>
+      </dl>
+      <button class="cta" id="confirm">تأكيد الطلب
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      </button>
+      <p class="fine">هيوصلك SMS برقم الطلب ورقم الدفعة. تقدر تتبع الشحنة بالرقم ده.</p>
+    </aside>
+  </div>
+
+  <section class="done hidden" id="done">
+    <div class="mark">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <h2>طلبك اتأكد.</h2>
+    <p class="body">شكرًا لاختيارك زيتونة. هنبعتلك تفاصيل الطلب وتحديثات التوصيل على رقم موبايلك <span id="d-phone">—</span> <button type="button" class="copy" data-copy="d-phone">نسخ</button>.</p>
+    <dl>
+      <div><dt>رقم الطلب</dt><dd><span id="d-order">—</span> <button type="button" class="copy" data-copy="d-order">نسخ</button></dd></div>
+      <div><dt>المنتج</dt><dd id="d-pack">—</dd></div>
+      <div><dt>رقم الدفعة</dt><dd id="d-batch">—</dd></div>
+      <div><dt>الشحن إلى</dt><dd id="d-to">—</dd></div>
+      <div><dt>الشحن</dt><dd id="d-ship">—</dd></div>
+      <div><dt>مدة الوصول</dt><dd id="d-eta">—</dd></div>
+      <div><dt>الإجمالي</dt><dd id="d-tot">—</dd></div>
+      <div><dt>طريقة الدفع</dt><dd id="d-pay">الدفع عند الاستلام</dd></div>
+    </dl>
+    <p class="note">رقم الدفعة ده هو نفسه اللي هتلاقيه مطبوع على الزجاجة، وتقدر تفتح بطاقة الدفعة من الصفحة الرئيسية. الإشعار وصل لصاحب البراند، ورقم الطلب ده هو اللي بتتبع بيه الشحنة.</p>
+    <p style="margin-top:var(--s-5);display:flex;gap:var(--s-3);flex-wrap:wrap">
+      <a class="cta" id="d-wa" href="#" target="_blank" rel="noopener">تواصل معنا بخصوص الطلب</a>
+      <a class="cta ghost" href="index.html">رجوع للصفحة الرئيسية</a>
+    </p>
+    <p class="note" style="margin-top:var(--s-4)">نسخة تجريبية: الطلب مش بيتبعت لحد، والصور والبيانات توضيحية.</p>
+  </section>
+</main>
+</div>
+
+<script>
+(function () {
+  var PRICES = {
+    eg: {250:190, 500:340, 750:470, gift:1250, cur:'ج.م', ship:{cairo:65, giza:65, alex:65, other:95}},
+    sa: {250:39, 500:69, 750:95, gift:255, cur:'ر.س', ship:{all:65}},
+    ae: {250:45, 500:79, 750:109, gift:290, cur:'د.إ', ship:{all:55}},
+    kw: {250:4.5, 500:8, 750:11, gift:29, cur:'د.ك', ship:{all:5}}
+  };
+  var CITIES = {
+    eg: [['cairo','القاهرة'],['giza','الجيزة'],['alex','الإسكندرية'],['other','محافظة تانية']],
+    sa: [['all','الرياض / جدة / الدمام']],
+    ae: [['all','دبي / أبوظبي / الشارقة']],
+    kw: [['all','مدينة الكويت']]
+  };
+  var NAMES = {250:'٢٥٠ مل', 500:'٥٠٠ مل', 750:'٧٥٠ مل', gift:'علبة الهدايا'};
+  var BATCH = {250:'Z-26/11/07', 500:'Z-26/11/07', 750:'Z-26/11/07', gift:'Z-26/11/06'};
+  var ETA = {eg:'٢–٤ أيام عمل', sa:'٥–٨ أيام عمل', ae:'٥–٨ أيام عمل', kw:'٦–٩ أيام عمل'};
+
+  var qty = 1, pack = '250', country = 'eg';
+  var $ = function (id) { return document.getElementById(id); };
+
+  function money(v, cur) { return (Math.round(v * 100) / 100) + ' ' + cur; }
+
+  function fillCities() {
+    var sel = $('f-city'); sel.innerHTML = '';
+    CITIES[country].forEach(function (c) {
+      var o = document.createElement('option'); o.value = c[0]; o.textContent = c[1]; sel.appendChild(o);
+    });
+  }
+
+  function priceList() {
+    document.querySelectorAll('.pack').forEach(function (el) {
+      var v = el.querySelector('input').value;
+      el.querySelector('.price').textContent = money(PRICES[country][v], PRICES[country].cur);
+    });
+  }
+
+  function calc() {
+    var p = PRICES[country];
+    var sub = p[pack] * qty;
+    var city = $('f-city').value || 'other';
+    var ship = p.ship[city] !== undefined ? p.ship[city] : (p.ship.other || p.ship.all);
+    return {sub: sub, ship: ship, total: sub + ship, cur: p.cur};
+  }
+
+  function render() {
+    priceList();
+    var c = calc();
+    $('s-pack').textContent = NAMES[pack];
+    $('s-qty').textContent = qty;
+    $('s-sub').textContent = money(c.sub, c.cur);
+    $('s-ship').textContent = money(c.ship, c.cur);
+    $('s-tot').textContent = money(c.total, c.cur);
+  }
+
+  document.querySelectorAll('.pack').forEach(function (el) {
+    el.addEventListener('click', function () {
+      document.querySelectorAll('.pack').forEach(function (x) { x.classList.remove('on'); });
+      el.classList.add('on');
+      pack = el.querySelector('input').value;
+      render();
+    });
+  });
+  $('plus').addEventListener('click', function () { if (qty < 10) { qty++; $('qn').textContent = qty; render(); } });
+  $('minus').addEventListener('click', function () { if (qty > 1) { qty--; $('qn').textContent = qty; render(); } });
+  $('f-country').addEventListener('change', function () { country = this.value; fillCities(); render(); });
+  $('f-city').addEventListener('change', render);
+
+  $('confirm').addEventListener('click', function () {
+    var c = calc();
+    var citySel = $('f-city');
+    var cityName = citySel.options[citySel.selectedIndex] ? citySel.options[citySel.selectedIndex].textContent : '';
+    var countryName = $('f-country').options[$('f-country').selectedIndex].textContent;
+    $('d-order').textContent = 'ZT-' + String(241 + Math.floor(Math.random() * 700)).padStart(5, '0');
+    $('d-batch').textContent = BATCH[pack];
+    $('d-pack').textContent = NAMES[pack] + ' × ' + qty;
+    $('d-to').textContent = countryName + ' · ' + cityName;
+    $('d-eta').textContent = ETA[country];
+    $('d-ship').textContent = money(c.ship, c.cur);
+    $('d-tot').textContent = money(c.total, c.cur) + ' (شامل الشحن والرسوم)';
+    $('d-phone').textContent = $('f-phone').value || 'رقمك';
+    $('d-wa').href = 'https://wa.me/?text=' + encodeURIComponent('استفسار عن الطلب ' + $('d-order').textContent + ' — زيتونة');
+    document.querySelector('.co').classList.add('hidden');
+    document.querySelector('main .kicker').classList.add('hidden');
+    document.querySelector('main h1').classList.add('hidden');
+    document.querySelector('main .lede').classList.add('hidden');
+    $('done').classList.remove('hidden');
+    window.scrollTo({top: 0, behavior: 'instant' in window ? 'instant' : 'auto'});
+  });
+
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var l = b.dataset.lang;
+      location.search = l === 'en' ? '?lang=en' : '';
+    });
+  });
+
+  // demo prefill for review screenshots: ?demo=cairo|riyadh&pack=500&qty=2&done=1
+  var qp = new URLSearchParams(location.search);
+  if (qp.get('demo')) {
+    var d = qp.get('demo');
+    if (qp.get('pack')) { pack = qp.get('pack');
+      document.querySelectorAll('.pack').forEach(function (x) {
+        var on = x.querySelector('input').value === pack; x.classList.toggle('on', on); x.querySelector('input').checked = on;
+      });
+    }
+    if (qp.get('qty')) { qty = parseInt(qp.get('qty'), 10) || 1; $('qn').textContent = qty; }
+    if (d === 'riyadh') { country = 'sa'; $('f-country').value = 'sa'; }
+    fillCities();
+    if (d === 'cairo') { $('f-city').value = 'cairo'; }
+    $('f-name').value = d === 'riyadh' ? 'سارة العتيبي' : 'محمد أحمد';
+    $('f-phone').value = d === 'riyadh' ? '+966 55 214 8890' : '010 2345 8890';
+    $('f-addr').value = d === 'riyadh' ? 'حي الياسمين، شارع ١٢، مبنى ٤' : '٢٧ شارع شريف، وسط البلد، الدور ٣';
+  }
+  fillCities();
+  if (qp.get('demo') && qp.get('demo') === 'riyadh') { $('f-country').value = 'sa'; fillCities(); }
+  render();
+  if (qp.get('done')) { $('confirm').click(); }
+})();
+</script>
+</body>
+</html>
