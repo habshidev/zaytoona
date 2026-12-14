@@ -8,6 +8,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://zaytoona-demo.vercel.app/order.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZAYTOONA">
+<meta property="og:title" content="اطلب زيتونة | زيت زيتون بكر ممتاز من سيوة">
+<meta property="og:description" content="اختار العبوة والبلد، والسعر النهائي بيظهر قبل الدفع.">
+<meta property="og:url" content="https://zaytoona-demo.vercel.app/order.html">
+<meta property="og:image" content="https://zaytoona-demo.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 .co>*{min-width:0}
 .ordercol{display:block}
@@ -301,6 +312,14 @@
     $('f-name').value = d === 'riyadh' ? 'سارة العتيبي' : 'محمد أحمد';
     $('f-phone').value = d === 'riyadh' ? '+966 55 214 8890' : '010 2345 8890';
     $('f-addr').value = d === 'riyadh' ? 'حي الياسمين، شارع ١٢، مبنى ٤' : '٢٧ شارع شريف، وسط البلد، الدور ٣';
+  }
+  if (qp.get('pack')) {
+    var pk = qp.get('pack');
+    document.querySelectorAll('.pack').forEach(function (x) {
+      var on = x.querySelector('input').value === pk;
+      x.classList.toggle('on', on); x.querySelector('input').checked = on;
+      if (on) pack = pk;
+    });
   }
   fillCities();
   if (qp.get('demo') && qp.get('demo') === 'riyadh') { $('f-country').value = 'sa'; fillCities(); }
