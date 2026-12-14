@@ -4,7 +4,7 @@ A bilingual, Arabic-first static storefront for a fictional olive-oil brand. Pla
 
 **Live demo:** https://zaytoona-demo.vercel.app
 
-![Home page, Arabic](preview-home-ar.png)
+![Home page, Arabic](https://github.com/user-attachments/assets/09dfc803-69fd-440d-a0ce-d07c85e76a56)
 
 ## What it does
 
@@ -22,7 +22,7 @@ A bilingual, Arabic-first static storefront for a fictional olive-oil brand. Pla
 
 | Home, Arabic | Home, English | Order page |
 | --- | --- | --- |
-| ![Arabic home](preview-home-ar.png) | ![English home](preview-home-en.png) | ![Order page](preview-order.png) |
+| ![Arabic home](https://github.com/user-attachments/assets/09dfc803-69fd-440d-a0ce-d07c85e76a56) | ![English home](https://github.com/user-attachments/assets/74981c3b-9ffd-4211-9d4d-5a175b2c55a4) | ![Order page](https://github.com/user-attachments/assets/11f71455-ca1d-4024-aedd-395ebc7a1c8d) |
 
 ## Run it locally
 
